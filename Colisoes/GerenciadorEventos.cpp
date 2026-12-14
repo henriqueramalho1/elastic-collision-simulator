@@ -22,8 +22,8 @@ void GerenciadorEventos::verificarEvento()
 {
 	cooldown += *dt;
 
-	// No X11, ler só um evento deixa o movimento do mouse na frente do
-	// fechar, e a janela não fecha. A fila inteira é consumida.
+	// On X11, reading a single event leaves mouse motion ahead of the
+	// close event, so the window never closes. Drain the whole queue.
 #if SFML_VERSION_MAJOR >= 3
 	while (const std::optional event = window->pollEvent())
 	{
