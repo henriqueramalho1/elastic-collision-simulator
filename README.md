@@ -16,94 +16,110 @@ The window opens at 800×600 pixels with the title `Collider`.
 | Right click | Removes the most recently created ball, with the same delay. |
 | Close the window | Quits the program. |
 
-On every contact, the terminal prints the velocities and the kinetic energy of the pair before and after the response. Every ball has mass 1, so the printed value is \(\tfrac{1}{2}|\vec{v}_1|^2 + \tfrac{1}{2}|\vec{v}_2|^2\).
+On every contact, the terminal prints the velocities and the kinetic energy of the pair before and after the response. Every ball has mass 1, so the printed value is
+
+```math
+\tfrac{1}{2}\lvert\vec{v}_1\rvert^2 + \tfrac{1}{2}\lvert\vec{v}_2\rvert^2
+```
 
 ## Physics of elastic collisions
 
 An elastic collision is a collision in which no mechanical energy is lost to heat, sound, or permanent deformation. Two quantities of the pair are conserved: momentum (linear momentum) and kinetic energy.
 
-The momentum of a body is \(\vec{p} = m\vec{v}\). For two balls, before and after the collision:
+The momentum of a body is
 
-$$
+```math
+\vec{p} = m\vec{v}
+```
+
+For two balls, before and after the collision:
+
+```math
 m_1\vec{v}_1 + m_2\vec{v}_2 = m_1\vec{v}_1' + m_2\vec{v}_2'
-$$
+```
 
 The kinetic energy is
 
-$$
-K = \frac{1}{2} m_1 |\vec{v}_1|^2 + \frac{1}{2} m_2 |\vec{v}_2|^2
-$$
+```math
+K = \frac{1}{2} m_1 \lvert\vec{v}_1\rvert^2 + \frac{1}{2} m_2 \lvert\vec{v}_2\rvert^2
+```
 
 and, in an elastic collision,
 
-$$
-\frac{1}{2} m_1 |\vec{v}_1|^2 + \frac{1}{2} m_2 |\vec{v}_2|^2 = \frac{1}{2} m_1 |\vec{v}_1'|^2 + \frac{1}{2} m_2 |\vec{v}_2'|^2
-$$
+```math
+\frac{1}{2} m_1 \lvert\vec{v}_1\rvert^2 + \frac{1}{2} m_2 \lvert\vec{v}_2\rvert^2 = \frac{1}{2} m_1 \lvert\vec{v}_1'\rvert^2 + \frac{1}{2} m_2 \lvert\vec{v}_2'\rvert^2
+```
 
-The prime marks the quantity after the collision. These two laws alone are not enough to find \(\vec{v}_1'\) and \(\vec{v}_2'\) in two dimensions: they give three scalar equations and four unknowns. For smooth spheres, the contact force points along the line joining the centers, and that closes the problem. Only the velocity component along that direction changes. The component perpendicular to it, the tangential component, stays as it was.
+The prime marks the quantity after the collision. These two laws alone are not enough to find $`\vec{v}_1'`$ and $`\vec{v}_2'`$ in two dimensions: they give three scalar equations and four unknowns. For smooth spheres, the contact force points along the line joining the centers, and that closes the problem. Only the velocity component along that direction changes. The component perpendicular to it, the tangential component, stays as it was.
 
 ### One-dimensional collision
 
 If the motion is only along a line, the solution that conserves both quantities is
 
-$$
+```math
 v_1' = \frac{m_1 - m_2}{m_1 + m_2}\, v_1 + \frac{2 m_2}{m_1 + m_2}\, v_2
-$$
+```
 
-$$
+```math
 v_2' = \frac{2 m_1}{m_1 + m_2}\, v_1 + \frac{m_2 - m_1}{m_1 + m_2}\, v_2
-$$
+```
 
 Two cases used by this simulator:
 
-- **Equal masses** (\(m_1 = m_2\)): the velocities are exchanged, \(v_1' = v_2\) and \(v_2' = v_1\).
-- **A fixed wall**, which corresponds to \(m_2 \to \infty\) and \(v_2 = 0\): the ball rebounds with its velocity reversed, \(v_1' = -v_1\), and the wall does not move. The ball's kinetic energy is conserved. Its momentum is not, because the wall absorbs the impulse.
+- **Equal masses** ($`m_1 = m_2`$): the velocities are exchanged, $`v_1' = v_2`$ and $`v_2' = v_1`$.
+- **A fixed wall**, which corresponds to $`m_2 \to \infty`$ and $`v_2 = 0`$: the ball rebounds with its velocity reversed, $`v_1' = -v_1`$, and the wall does not move. The ball's kinetic energy is conserved. Its momentum is not, because the wall absorbs the impulse.
 
 ### Two-dimensional collision
 
-The simulator is two-dimensional. Let \(\vec{p}_1\) and \(\vec{p}_2\) be the positions of the centers. The normal direction, from the center of ball 2 toward the center of ball 1, is the unit vector
+The simulator is two-dimensional. Let $`\vec{p}_1`$ and $`\vec{p}_2`$ be the positions of the centers. The normal direction, from the center of ball 2 toward the center of ball 1, is the unit vector
 
-$$
-\hat{n} = \frac{\vec{p}_1 - \vec{p}_2}{|\vec{p}_1 - \vec{p}_2|}
-$$
+```math
+\hat{n} = \frac{\vec{p}_1 - \vec{p}_2}{\lvert\vec{p}_1 - \vec{p}_2\rvert}
+```
 
-A tangential unit vector, perpendicular to \(\hat{n}\), is \(\hat{t} = (n_y,\ -n_x)\). The normal and tangential parts of ball 1's velocity are
+A tangential unit vector, perpendicular to $`\hat{n}`$, is
 
-$$
+```math
+\hat{t} = (n_y, -n_x)
+```
+
+The normal and tangential parts of ball 1's velocity are
+
+```math
 u_1 = \vec{v}_1 \cdot \hat{n}, \qquad \vec{v}_{1t} = (\vec{v}_1 \cdot \hat{t})\,\hat{t}
-$$
+```
 
-and the same for ball 2, with index 2. The one-dimensional collision above applies to the scalars \(u_1\) and \(u_2\):
+and the same for ball 2, with index 2. The one-dimensional collision above applies to the scalars $`u_1`$ and $`u_2`$:
 
-$$
+```math
 u_1' = \frac{m_1 - m_2}{m_1 + m_2}\, u_1 + \frac{2 m_2}{m_1 + m_2}\, u_2
-$$
+```
 
-$$
+```math
 u_2' = \frac{2 m_1}{m_1 + m_2}\, u_1 + \frac{m_2 - m_1}{m_1 + m_2}\, u_2
-$$
+```
 
 The velocity after the collision is the new normal component plus the old tangential component:
 
-$$
+```math
 \vec{v}_1' = u_1'\,\hat{n} + \vec{v}_{1t}, \qquad \vec{v}_2' = u_2'\,\hat{n} + \vec{v}_{2t}
-$$
+```
 
-When \(m_1 = m_2\), this reduces to exchanging the normal components and keeping the tangential ones:
+When $`m_1 = m_2`$, this reduces to exchanging the normal components and keeping the tangential ones:
 
-$$
+```math
 \vec{v}_1' = u_2\,\hat{n} + \vec{v}_{1t}, \qquad \vec{v}_2' = u_1\,\hat{n} + \vec{v}_{2t}
-$$
+```
 
-The sum \(m(u_1 + u_2)\) does not change, so momentum along \(\hat{n}\) is conserved. The sum of squares \(u_1^2 + u_2^2\) does not change either, so kinetic energy is conserved. The tangential part does not take part in the collision.
+The sum $`m(u_1 + u_2)`$ does not change, so momentum along $`\hat{n}`$ is conserved. The sum of squares $`u_1^2 + u_2^2`$ does not change either, so kinetic energy is conserved. The tangential part does not take part in the collision.
 
 ### Collision detection in this code
 
 `GerenciadorColisoes::checkCollisions` walks every pair of balls once (`i` with every `j > i`). `testCollisions` computes the distance between the centers and treats the circles as touching when they overlap or meet:
 
-$$
-|\vec{p}_1 - \vec{p}_2| \le r_1 + r_2
-$$
+```math
+\lvert\vec{p}_1 - \vec{p}_2\rvert \le r_1 + r_2
+```
 
 The radii come from `Bola::getRadius`. The position used is the logical position of the center, not a continuous test along the path. If two balls pass through each other during a frame (a displacement larger than the sum of the radii), the contact can be missed. With this program's initial velocities and a frame of about 16 ms, the displacement is a few pixels, much smaller than the 100 px diameters, so that only shows up when a frame takes a long time.
 
@@ -113,38 +129,54 @@ The test does not look at whether the balls are approaching or separating. Any o
 
 `resolveCollision` does two things.
 
-First it pushes the centers apart along \(\hat{n}\), to undo the penetration. With \(\delta = r_1 + r_2 - |\vec{p}_1 - \vec{p}_2|\):
+First it pushes the centers apart along $`\hat{n}`$, to undo the penetration. With
 
-$$
+```math
+\delta = r_1 + r_2 - \lvert\vec{p}_1 - \vec{p}_2\rvert
+```
+
+each ball moves by half of the overlap:
+
+```math
 \vec{p}_1 \leftarrow \vec{p}_1 + \frac{\delta}{2}\hat{n}, \qquad \vec{p}_2 \leftarrow \vec{p}_2 - \frac{\delta}{2}\hat{n}
-$$
+```
 
-Each ball moves by half of the overlap. This is a geometric correction, not an impulse: it keeps the circles from staying inside each other on the next frame. The unit vector is computed before that displacement.
+This is a geometric correction, not an impulse: it keeps the circles from staying inside each other on the next frame. The unit vector is computed before that displacement.
 
-It then applies the equal-mass case. `Bola` stores `mass`, but the value is always `1` and the response does not read `getMass()`. There is no way to create balls of different masses. The code projects the velocities onto \(\hat{n}\) and onto \(\hat{t} = (n_y,\ -n_x)\) and builds
+It then applies the equal-mass case. `Bola` stores `mass`, but the value is always `1` and the response does not read `getMass()`. There is no way to create balls of different masses. The code projects the velocities onto $`\hat{n}`$ and $`\hat{t}`$ and builds
 
 ```cpp
 newVel1 = projVel2 + perpendicularVel1;
 newVel2 = projVel1 + perpendicularVel2;
 ```
 
-which is exactly \(\vec{v}_1' = u_2\hat{n} + \vec{v}_{1t}\) and \(\vec{v}_2' = u_1\hat{n} + \vec{v}_{2t}\).
+which is exactly
 
-If the two centers coincide, \(|\vec{p}_1 - \vec{p}_2| = 0\) and the normalization divides by zero. With the separation above, that only happens if the balls are created at the same point.
+```math
+\vec{v}_1' = u_2\hat{n} + \vec{v}_{1t}, \qquad \vec{v}_2' = u_1\hat{n} + \vec{v}_{2t}
+```
+
+If the two centers coincide,
+
+```math
+\lvert\vec{p}_1 - \vec{p}_2\rvert = 0
+```
+
+and the normalization divides by zero. With the separation above, that only happens if the balls are created at the same point.
 
 Motion from one frame to the next is in `Bola::update`:
 
-$$
+```math
 \vec{p} \leftarrow \vec{p} + \vec{v}\,\Delta t
-$$
+```
 
-`GerenciadorGrafico` measures \(\Delta t\) with `sf::Clock`, in seconds, at the start of the frame. The order in `Simulador::executar` is: update \(\Delta t\), read events, integrate positions (and the walls), resolve collisions between balls, draw.
+`GerenciadorGrafico` measures $`\Delta t`$ with `sf::Clock`, in seconds, at the start of the frame. The order in `Simulador::executar` is: update $`\Delta t`$, read events, integrate positions (and the walls), resolve collisions between balls, draw.
 
 ### Window borders
 
-The walls are the fixed 800×600 px rectangle, the same size as the window when it opens. `Bola::update` keeps the center at least one radius away from the border. If the ball crosses the left or right edge, `x` is clamped to the limit and \(v_x\) changes sign. If it crosses the top or bottom edge, the same happens to `y` and \(v_y\).
+The walls are the fixed 800×600 px rectangle, the same size as the window when it opens. `Bola::update` keeps the center at least one radius away from the border. If the ball crosses the left or right edge, `x` is clamped to the limit and $`v_x`$ changes sign. If it crosses the top or bottom edge, the same happens to `y` and $`v_y`$.
 
-That is the one-dimensional collision against a fixed wall: the component perpendicular to the wall reverses and the other stays the same. The ball's kinetic energy is conserved. Resizing the window does not move these walls; they stay at \(x = 0\), \(x = 800\), \(y = 0\), and \(y = 600\).
+That is the one-dimensional collision against a fixed wall: the component perpendicular to the wall reverses and the other stays the same. The ball's kinetic energy is conserved. Resizing the window does not move these walls; they stay at $`x = 0`$, $`x = 800`$, $`y = 0`$, and $`y = 600`$.
 
 ## How to build and run
 
