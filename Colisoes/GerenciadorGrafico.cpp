@@ -2,7 +2,11 @@
 #include "GerenciadorGrafico.h"
 
 GerenciadorGrafico::GerenciadorGrafico():
-	window(sf::VideoMode(800, 600),"Collider"),
+#if SFML_VERSION_MAJOR >= 3
+	window(sf::VideoMode(sf::Vector2u(800, 600)), "Collider"),
+#else
+	window(sf::VideoMode(800, 600), "Collider"),
+#endif
 	clock(),
 	dt(0.f),
 	LBolas(NULL)
