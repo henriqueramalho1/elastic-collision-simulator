@@ -1,6 +1,10 @@
 #include "stdafx.h"
 #include "GerenciadorEventos.h"
 
+#if SFML_VERSION_MAJOR >= 3
+#include <optional>
+#endif
+
 GerenciadorEventos::GerenciadorEventos(sf::RenderWindow* w, float* dtime):
 	window(w),
 	dt(dtime),
@@ -16,26 +20,45 @@ GerenciadorEventos::~GerenciadorEventos()
 
 void GerenciadorEventos::verificarEvento()
 {
-	sf::Event ev;
-	window->pollEvent(ev);
-
 	cooldown += *dt;
 
-	if (ev.type == sf::Event::Closed)
+	// No X11, ler só um evento deixa o movimento do mouse na frente do
+	// fechar, e a janela não fecha. A fila inteira é consumida.
+#if SFML_VERSION_MAJOR >= 3
+	while (const std::optional event = window->pollEvent())
 	{
-		window->close();
+		if (event->is<sf::Event::Closed>())
+		{
+			window->close();
+		}
 	}
-	else if (sf::Mouse::isButtonPressed(sf::Mouse::Left) && cooldown >= 0.5f)
+
+	const auto botaoEsquerdo = sf::Mouse::Button::Left;
+	const auto botaoDireito = sf::Mouse::Button::Right;
+#else
+	sf::Event ev;
+	while (window->pollEvent(ev))
+	{
+		if (ev.type == sf::Event::Closed)
+		{
+			window->close();
+		}
+	}
+
+	const auto botaoEsquerdo = sf::Mouse::Left;
+	const auto botaoDireito = sf::Mouse::Right;
+#endif
+
+	if (sf::Mouse::isButtonPressed(botaoEsquerdo) && cooldown >= 0.5f)
 	{
 		criarBola();
 		cooldown = 0.f;
 	}
-	else if (sf::Mouse::isButtonPressed(sf::Mouse::Right) && !LBolas->empty() && cooldown >= 0.5f)
+	else if (sf::Mouse::isButtonPressed(botaoDireito) && !LBolas->empty() && cooldown >= 0.5f)
 	{
 		removerBola();
 		cooldown = 0.f;
 	}
-
 }
 
 void GerenciadorEventos::criarBola()

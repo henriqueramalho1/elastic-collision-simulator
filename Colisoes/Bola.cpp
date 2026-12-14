@@ -11,11 +11,10 @@ Bola::Bola(string t, float r, sf::Vector2f p, sf::Vector2f v, sf::RenderWindow* 
 	window(w),
 	dt(dtime)
 {
-	shape.setOrigin(radius, radius);
+	shape.setOrigin(sf::Vector2f(radius, radius));
 
-	if (t != "")
+	if (t != "" && texture.loadFromFile(t))
 	{
-		texture.loadFromFile(t);
 		shape.setTexture(&texture);
 	}
 	else
